@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Casks/omlx.rb を jundot/omlx の最新リリースに揃える。
+# Casks/omlx.rb を jundot/omlx の最新の正式版（tag が数字だけのリリース）に揃える。
+# releases/latest を使わないのは、上流が rc・dev の版も prerelease の印なしで出し、latest になるため。
 # sha256 は GitHub の release asset の digest を使うので、ダウンロードは不要。
 # 既に最新なら何もしない。GITHUB_OUTPUT があれば更新したものを "name to version" で書く。
 set -euo pipefail
@@ -7,10 +8,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 file=Casks/omlx.rb
 
-release="$(gh api repos/jundot/omlx/releases/latest)"
-version="$(jq -r '.tag_name | ltrimstr("v")' <<<"$release")"
+release="$(gh api repos/jundot/omlx/releases \
+  --jq '[.[] | select(.draft | not) | select(.tag_name | test("^v?[0-9]+(\\.[0-9]+)+$"))][0]')"
+version="$(jq -r '.tag_name // empty | ltrimstr("v")' <<<"$release")"
 if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
-  echo "unexpected version for omlx: $version" >&2
+  echo "no stable release found for omlx" >&2
   exit 1
 fi
 current="$(sed -nE 's/^  version "([^"]+)"$/\1/p' "$file")"
