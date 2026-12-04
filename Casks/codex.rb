@@ -2,9 +2,9 @@ cask "codex" do
   arch arm: "aarch64", intel: "x86_64"
 
   # Bumped by .github/workflows/bump.yml (scripts/bump-codex.sh).
-  version "0.173.0"
-  sha256 arm:   "128aac3bc103ec9bceb98245b3354d3feb064291d80ee4895753b9174ef6e13c",
-         intel: "9e8538d101268d503e3659beb38ffc77d07cae583e46cfdda7d897ca21d780c6"
+  version "0.174.0"
+  sha256 arm:   "60613f4f92d319ffc3065b8c07bb1339069eaec7b8e29050c69aed1f59224ef5",
+         intel: "e42d50f29bdc504ea98813f3057a03a56b806b1ad972a389b27bd86a528bfa2b"
 
   url "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-#{arch}-apple-darwin.tar.gz"
   name "Codex"
