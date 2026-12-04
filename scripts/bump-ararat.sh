@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Casks/ararat.rb（stable）または Casks/ararat-preview.rb（preview）を YosukeIida/ararat の最新リリースに揃える。
 # 引数: stable | preview。stable は releases/latest（prerelease を返さない）、
-# preview は一覧（作成日の新しい順）のうち最初の prerelease を使う。
+# preview は一覧の prerelease のうち作成日（created_at）が最も新しいものを使う。一覧の並びは作成日順にならない（preview.9 が preview.10 より先に返った）。
 # sha256 は GitHub の release asset の digest を使うので、ダウンロードは不要。
 # 既に最新なら何もしない。GITHUB_OUTPUT があれば更新したものを "name to version" で書く。
 set -euo pipefail
@@ -17,7 +17,7 @@ case "$channel" in
   preview)
     name=ararat-preview file=Casks/ararat-preview.rb zip_prefix=Ararat-Preview
     version_re='^[0-9]+(\.[0-9]+)+-preview\.[0-9]+$'
-    release="$(gh api 'repos/YosukeIida/ararat/releases?per_page=30' --jq '[.[] | select(.prerelease)][0]')"
+    release="$(gh api 'repos/YosukeIida/ararat/releases?per_page=30' --jq '[.[] | select(.prerelease)] | sort_by(.created_at) | last')"
     ;;
   *)
     echo "unknown channel: $channel" >&2
