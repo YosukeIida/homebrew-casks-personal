@@ -79,9 +79,9 @@ download is re-quarantined on every reuse. The comment in
 ### Fix
 
 This tap's `codex` is the official cask plus a `preflight_steps` block that
-clears the attribute before the binary is linked or run, so neither the upgrade
-nor the first launch shows the dialog. The payload is unchanged: the cask points
-at the same `openai/codex` GitHub release tarball.
+clears the `com.apple.quarantine` attribute before the binary is linked or run,
+so neither the upgrade nor the first launch shows the dialog. The payload is
+unchanged: the cask points at the same `openai/codex` GitHub release tarball.
 
 ## `claude-code@latest`: dialog on the first launch after each upgrade
 
