@@ -1,0 +1,17 @@
+name: check readme
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # bump.ymlに足さないのは，scheduleと手動でしか走らず，pushとPRの変更を見ないため．
+      - run: scripts/check-readme.sh
