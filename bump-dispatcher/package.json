@@ -1,0 +1,1 @@
+{"type":"module","private":true,"devDependencies":{"@cloudflare/vite-plugin":"^2.0.1","cf":"^1.0.0","vite":"^8.4.2"},"scripts":{"test":"node --test src/*.test.js","dry-run":"cf deploy --dry-run","deploy":"cf deploy"}}

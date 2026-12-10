@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
 jobs:
   bump:
     runs-on: ubuntu-latest

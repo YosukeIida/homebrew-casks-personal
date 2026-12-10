@@ -94,3 +94,34 @@ This tap's `claude-code@latest` is the official cask plus the same
 launched, whatever starts it. The payload is the same
 `downloads.claude.ai/claude-code-releases` binary. Only the latest channel is
 provided (no stable `claude-code`).
+
+## Hourly bumps: `bump-dispatcher/`
+
+`.github/workflows/bump.yml` has an hourly `schedule`, but GitHub starts only a
+few of those runs a day (1–5 a day for this repo since October 2026; see
+[community#209220](https://github.com/orgs/community/discussions/209220) and
+[community#206019](https://github.com/orgs/community/discussions/206019)).
+`bump-dispatcher/` is a Cloudflare Worker whose cron trigger calls the
+workflow's `workflow_dispatch` every hour at minute 37. The `schedule` stays as
+a fallback; a bump with nothing new is a no-op, and `concurrency` keeps two runs
+from pushing at once.
+
+It is a [`cf`](https://developers.cloudflare.com/cf/) project built with Vite
+(`cloudflare.config.ts`, `vite.config.ts`); Wrangler is not used. Node comes
+from the dev shell in `nix/` (`direnv allow`), and `npm ci` installs the rest.
+
+Setup:
+
+1. Create a fine-grained personal access token limited to this repository with
+   **Actions: Read and write** and nothing else.
+2. `npx cf auth login`, then `npm run deploy` (`npm run dry-run` builds and
+   uploads nothing).
+3. In the dashboard, add the token to the Worker as a secret named
+   `GITHUB_TOKEN` (Settings → Variables and Secrets). `cf workers secrets
+   update GITHUB_TOKEN --worker casks-personal-bump-dispatcher --text …` also
+   works, but leaves the token in the shell history.
+
+Test: `npm test`. Logs: Workers Logs in the Cloudflare dashboard
+(`observability` is on), or `npx cf observability tail --worker
+casks-personal-bump-dispatcher`. When the token expires, the Worker's runs fail
+with `401`; put a new one with step 3.
