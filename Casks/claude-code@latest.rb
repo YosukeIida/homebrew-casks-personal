@@ -2,9 +2,9 @@ cask "claude-code@latest" do
   arch arm: "arm64", intel: "x64"
 
   # Bumped by .github/workflows/bump.yml (scripts/bump-claude-code.sh).
-  version "2.1.340"
-  sha256 arm:   "20acc3551e32efebaca0a3baba9902a3215545fe0b50fa692de593b3fb31b91f",
-         intel: "1f8059727bce5863fa1d7119081cb21389cf46890afbb22b33080a97926c03ce"
+  version "2.1.341"
+  sha256 arm:   "d8764aa714ef64a5b11dfc56015586a1c93f9d013444c721a86d9bc8b1fbebcd",
+         intel: "d2977486f82fc6ae92767a0858195e8cac62b68f21d83824f79ede195cd22f33"
 
   url "https://downloads.claude.ai/claude-code-releases/#{version}/darwin-#{arch}/claude"
   name "Claude Code"
