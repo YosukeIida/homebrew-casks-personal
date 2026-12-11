@@ -110,18 +110,34 @@ It is a [`cf`](https://developers.cloudflare.com/cf/) project built with Vite
 (`cloudflare.config.ts`, `vite.config.ts`); Wrangler is not used. Node comes
 from the dev shell in `nix/` (`direnv allow`), and `npm ci` installs the rest.
 
-Setup:
+It authenticates as the `personal-ci-bot` GitHub App (App ID `4392342`,
+installation `148969370`, installed on this repository only). Each run signs a
+JWT with the App's private key, gets an installation token narrowed to this
+repository and `actions: write`, and calls the dispatch with it. The App needs
+**Actions: Read and write** in its repository permissions.
 
-1. Create a fine-grained personal access token limited to this repository with
-   **Actions: Read and write** and nothing else.
-2. `npx cf auth login`, then `npm run deploy` (`npm run dry-run` builds and
-   uploads nothing).
-3. In the dashboard, add the token to the Worker as a secret named
-   `GITHUB_TOKEN` (Settings → Variables and Secrets). `cf workers secrets
-   update GITHUB_TOKEN --worker casks-personal-bump-dispatcher --text …` also
-   works, but leaves the token in the shell history.
+Where the App's private keys are used (fingerprints as shown under the App's
+Credentials → Key pairs):
+
+| Added | SHA256 fingerprint | Used by |
+|---|---|---|
+| 2026-07-26 | `6Z1WBdGb8SFZM3KAho+XCjvifvG/t+Nb/BW2sy4dSfQ=` | `YosukeIida/zed` release workflow, secret `TAP_BUMP_APP_PRIVATE_KEY` |
+| 2026-12-10 | `/3gdjIP166tlZLpi9uNX6P4vE+QoHse4X9UT69zisGI=` | this Worker, secret `GITHUB_APP_PRIVATE_KEY` |
+
+When a key is added or deleted, update this table. To find which key a `.pem`
+is: `openssl rsa -in key.pem -pubout -outform DER | openssl dgst -sha256 -binary | base64`.
+
+Deploy (from `bump-dispatcher/`): `npx cf auth login`, then `npm run deploy`
+(`npm run dry-run` builds and uploads nothing). The first deploy of a new
+Worker, or a key rotation, needs the key as a secrets file. The Worker reads a
+PKCS#8 key, so convert GitHub's PKCS#1 `.pem` first:
+
+```
+openssl pkcs8 -topk8 -nocrypt -in personal-ci-bot.<date>.private-key.pem \
+  | jq -Rs '{GITHUB_APP_PRIVATE_KEY: .}' > secrets.json
+npx cf deploy --secrets-file secrets.json && rm secrets.json
+```
 
 Test: `npm test`. Logs: Workers Logs in the Cloudflare dashboard
 (`observability` is on), or `npx cf observability tail --worker
-casks-personal-bump-dispatcher`. When the token expires, the Worker's runs fail
-with `401`; put a new one with step 3.
+casks-personal-bump-dispatcher`.
