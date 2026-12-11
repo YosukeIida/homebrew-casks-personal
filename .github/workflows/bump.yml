@@ -52,7 +52,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - if: ${{ !cancelled() && (steps.codex.outputs.version != '' || steps.claude.outputs.version != '' || steps.ratex.outputs.version != '' || steps.omlx.outputs.version != '' || steps.ararat.outputs.version != '' || steps.ararat_preview.outputs.version != '') }}
+      - id: cua_driver
+        if: ${{ !cancelled() }}
+        run: scripts/bump-cua-driver.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - if: ${{ !cancelled() && (steps.codex.outputs.version != '' || steps.claude.outputs.version != '' || steps.ratex.outputs.version != '' || steps.omlx.outputs.version != '' || steps.ararat.outputs.version != '' || steps.ararat_preview.outputs.version != '' || steps.cua_driver.outputs.version != '') }}
         env:
           CODEX: ${{ steps.codex.outputs.version }}
           CLAUDE: ${{ steps.claude.outputs.version }}
@@ -60,6 +66,7 @@ jobs:
           OMLX: ${{ steps.omlx.outputs.version }}
           ARARAT: ${{ steps.ararat.outputs.version }}
           ARARAT_PREVIEW: ${{ steps.ararat_preview.outputs.version }}
+          CUA_DRIVER: ${{ steps.cua_driver.outputs.version }}
         run: |
           parts=()
           [[ -n "$CODEX" ]] && parts+=("codex to $CODEX")
@@ -68,6 +75,7 @@ jobs:
           [[ -n "$OMLX" ]] && parts+=("$OMLX")
           [[ -n "$ARARAT" ]] && parts+=("$ARARAT")
           [[ -n "$ARARAT_PREVIEW" ]] && parts+=("$ARARAT_PREVIEW")
+          [[ -n "$CUA_DRIVER" ]] && parts+=("$CUA_DRIVER")
           msg="feat: update $(IFS=,; echo "${parts[*]}" | sed 's/,/, /g')"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
