@@ -1,6 +1,6 @@
 cask "lume" do
-  version "0.6.0"
-  sha256 "4d25c7c36ebd3fdf0e2f97f9e7a2c4ff2d0538ba9eb2d536f6dbb542d9d504a7"
+  version "0.10.0"
+  sha256 "0056182f3cbfa30d89b8d5f9d2c83060c5119a2e8c8e7e97fc3d41eb4a27b080"
 
   url "https://github.com/trycua/cua/releases/download/lume-v#{version}/lume-#{version}-darwin-arm64.tar.gz"
   name "Lume"
