@@ -1,8 +1,8 @@
 class BacklogMd < Formula
   desc "Markdown-native Task Manager & Kanban visualizer for any Git repository (nodeless native binary)"
   homepage "https://github.com/MrLesk/Backlog.md"
-  url "https://registry.npmjs.org/backlog.md-darwin-arm64/-/backlog.md-darwin-arm64-1.48.0.tgz"
-  sha256 "ff1ce768a60b458df37dcbec37c54b2a3304aa3e09b2be4c1b64304dcc28386f"
+  url "https://registry.npmjs.org/backlog.md-darwin-arm64/-/backlog.md-darwin-arm64-1.57.4.tgz"
+  sha256 "0ac99becf4ca932b489894b3fa7b5a445c4d2185ceac2e1f5a8ce5d38cf0e5e5"
   license "MIT"
 
   # Upstream ships this as an npm package with a Node.js dispatcher shim
