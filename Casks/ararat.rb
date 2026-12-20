@@ -1,7 +1,7 @@
 cask "ararat" do
   # Bumped by .github/workflows/bump.yml (scripts/bump-ararat.sh stable). Preview builds are the separate cask "ararat-preview".
-  version "0.0.7"
-  sha256 "03f5edea7ed64c673dffdbbe481f4fbd86a71fb4478d5d6fd8c86bfec5eaf684"
+  version "0.0.8"
+  sha256 "668325e1dfbf538878229c820a8d259fcb94f5a776a2d6f4f0c7ccd20654684a"
 
   url "https://github.com/YosukeIida/ararat/releases/download/v#{version}/Ararat-#{version}.zip"
   name "Ararat"
