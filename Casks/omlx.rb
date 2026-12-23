@@ -1,7 +1,7 @@
 cask "omlx" do
   # Bumped by .github/workflows/bump.yml (scripts/bump-omlx.sh).
-  version "0.8.8"
-  sha256 "cfe85a3fd7f022ed467a80c406fa28447befdd90d72889a1d761f0ef5e4614de"
+  version "0.8.9"
+  sha256 "a8d48a76ebf0253cea0bbca61ebe8d3c39af0c19877b63ffca7676080a6264f9"
 
   url "https://github.com/jundot/omlx/releases/download/v#{version}/oMLX-#{version}-macos26-27.dmg"
   name "oMLX"
