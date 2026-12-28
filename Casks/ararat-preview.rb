@@ -1,7 +1,7 @@
 cask "ararat-preview" do
   # Bumped by .github/workflows/bump.yml (scripts/bump-ararat.sh preview). Separate app and data from the stable cask "ararat"; both can be installed.
-  version "0.0.14-preview.1"
-  sha256 "d2c1d13edc87d83745debd618e75c83ef4d69ffc04b15b104187d9376567eed7"
+  version "0.0.15-preview.1"
+  sha256 "88bd7566be46b9625bda8730f835c94bece7cc4cc9304f2ac2e1124943902b60"
 
   url "https://github.com/YosukeIida/ararat/releases/download/v#{version}/Ararat-Preview-#{version}.zip"
   name "Ararat Preview"
