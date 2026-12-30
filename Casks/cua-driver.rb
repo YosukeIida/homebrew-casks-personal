@@ -1,6 +1,6 @@
 cask "cua-driver" do
-  version "0.89.0"
-  sha256 "1af5851ef16360ff4e64662ea2fb920523655af5b3a0388d0cf2e1be08f4ed22"
+  version "0.90.0"
+  sha256 "7a0dd77245bbd91dbb56c457ba71da69db2883a511de182ccb3f0946f02e60e2"
 
   url "https://github.com/trycua/cua/releases/download/cua-driver-rs-v#{version}/cua-driver-rs-#{version}-darwin-arm64.tar.gz"
   name "Cua Driver"
