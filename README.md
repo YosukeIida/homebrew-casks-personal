@@ -32,10 +32,7 @@ After that, plain `brew upgrade` keeps them current with no dialog.
 | `claude-science` | Anthropic's Claude Science desktop app (rolling dev build, no official cask yet) |
 | `pindrop` | Menu bar dictation app ([watzon/pindrop](https://github.com/watzon/pindrop)) |
 | `powerglance` | Menu bar power/battery info app ([YosukeIida/PowerGlance](https://github.com/YosukeIida/PowerGlance)) |
-| `nimbus` | Browser for Claude Code workflows ([syllogismos/nimbus](https://github.com/syllogismos/nimbus)) |
 | `omlx` | oMLX menu bar app and LLM server ([jundot/omlx](https://github.com/jundot/omlx)), the DMG instead of the source-built formula |
-| `ararat` | Chromium browser with Arc's workflow and vertical tabs ([YosukeIida/ararat](https://github.com/YosukeIida/ararat)) |
-| `ararat-preview` | Preview builds of `ararat` as a separate app with its own data; installs alongside `ararat` |
 | `lume` | CLI and local API server for macOS and Linux VMs ([trycua/cua](https://github.com/trycua/cua)), the notarized app bundle without the install script's auto-updater and daemon |
 | `cua-driver` | Computer-use driver that lets Claude Code and Codex operate desktop apps over MCP ([trycua/cua](https://github.com/trycua/cua)), the signed app bundle without the install script's agent and skill setup |
 
