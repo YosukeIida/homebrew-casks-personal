@@ -42,6 +42,7 @@ After that, plain `brew upgrade` keeps them current with no dialog.
 |---|---|
 | `backlog-md` | Backlog.md CLI as the native binary, without the Node.js shim |
 | `ratex` | [RaTeX](https://github.com/erweixin/RaTeX)'s SVG renderer as `ratex-svg` (LaTeX math to SVG; arm64 macOS prebuilt) |
+| `rustxng` | [RustXNG](https://github.com/RustXNG/RustXNG) metasearch and web page extraction server (arm64 macOS prebuilt) |
 
 Every cask and formula that `.github/workflows/bump.yml` updates gets its
 `version` and `sha256` bumped every hour from the checksums published with
